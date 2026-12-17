@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081525">
+  <meta name="description" content="أداة محلية لتنظيم قوائم القنوات وتصفيتها">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>SMART CHANNELS PRO</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">SC</div>
+    <div>
+      <div class="brand">SMART CHANNELS <span>PRO</span></div>
+      <div class="subtitle">منظّم قوائم القنوات</div>
+    </div>
+    <span class="local-pill">معالجة محلية</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">إصدار البداية · PWA</p>
+      <h1>فلترة قوائمك<br><span>بطريقة أذكى</span></h1>
+      <p class="muted">اختر مصدر القائمة، ثم اختر اختبار الفلترة المناسب. تتم معالجة ملف M3U داخل جهازك ولا يتم رفعه إلى خادم هذا التطبيق.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>١. مصدر القنوات</h2>
+          <p class="muted small">ابدأ بملف M3U أو رابط قائمة مباشر.</p>
+        </div>
+      </div>
+
+      <div class="source-tabs" role="group" aria-label="نوع المصدر">
+        <button class="tab active" data-source="file">ملف M3U</button>
+        <button class="tab" data-source="url">رابط M3U</button>
+        <button class="tab" data-source="xtream">Xtream</button>
+        <button class="tab" data-source="stalker">Stalker</button>
+      </div>
+
+      <div id="fileSource" class="source-pane">
+        <label class="file-drop" for="playlistFile">
+          <span class="upload-icon">↑</span>
+          <strong>اختر ملف القائمة</strong>
+          <span class="muted small">يدعم ملفات .m3u و .m3u8</span>
+          <input id="playlistFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl">
+        </label>
+        <div id="fileName" class="file-name muted small">لم يتم اختيار ملف بعد</div>
+      </div>
+
+      <div id="urlSource" class="source-pane hidden">
+        <label for="playlistUrl">رابط قائمة M3U</label>
+        <input id="playlistUrl" type="url" placeholder="https://example.com/playlist.m3u">
+        <p class="hint">قد يمنع الخادم الاتصال من المتصفح بسبب CORS. عند حدوث ذلك نزّل ملف M3U ثم اختره من الجهاز.</p>
+      </div>
+
+      <div id="xtreamSource" class="source-pane hidden">
+        <label for="xtHost">عنوان الخادم</label>
+        <input id="xtHost" type="url" placeholder="https://server.example:8080">
+        <div class="two-col">
+          <div><label for="xtUser">اسم المستخدم</label><input id="xtUser" autocomplete="off"></div>
+          <div><label for="xtPass">كلمة المرور</label><input id="xtPass" type="password" autocomplete="off"></div>
+        </div>
+        <p class="hint">سيُنشأ رابط get.php القياسي لجلب قائمة M3U. نجاح الجلب يعتمد على سماح الخادم بطلبات المتصفح (CORS). لا تحفظ بياناتك في GitHub أو داخل ملفات المشروع.</p>
+      </div>
+
+      <div id="stalkerSource" class="source-pane hidden">
+        <div class="notice">
+          <strong>Stalker Portal يحتاج خطوة مختلفة</strong>
+          <p>بروتوكول Stalker يعتمد عادةً على طلبات مصادقة ورموز جلسة مرتبطة بعنوان MAC. المتصفح وحده لا يستطيع ضمان الاتصال بسبب CORS ومتطلبات الخادم. لن نعرض دعماً وهمياً؛ سنضيفه في مرحلة لاحقة عبر وسيط آمن خاص بك، دون نشر بيانات الدخول.</p>
+        </div>
+        <label for="stalkerPortal">رابط البوابة (للتجهيز لاحقاً)</label>
+        <input id="stalkerPortal" type="url" placeholder="https://portal.example/c/">
+        <label for="stalkerMac">عنوان MAC (اختياري حالياً)</label>
+        <input id="stalkerMac" placeholder="00:1A:79:XX:XX:XX">
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>٢. اختبارات الفلترة</h2>
+          <p class="muted small">اختر اختباراً واحداً في كل مرة.</p>
+        </div>
+      </div>
+      <div class="tests">
+        <label class="test-card selected">
+          <input type="radio" name="filterMode" value="arabic_sports_plus" checked>
+          <span class="test-number">01</span>
+          <span class="test-copy"><strong>رياضية عربية + Thmanyah وSTC وShahid</strong><small>القنوات الرياضية العربية مع منصات وأسماء Thmanyah وSTC وShahid.</small></span>
+        </label>
+        <label class="test-card">
+          <input type="radio" name="filterMode" value="arabic_all">
+          <span class="test-number">02</span>
+          <span class="test-copy"><strong>القنوات العربية + الرياضية العربية</strong><small>القنوات العربية عموماً، مع تضمين القنوات الرياضية العربية.</small></span>
+        </label>
+        <label class="test-card">
+          <input type="radio" name="filterMode" value="all_sports">
+          <span class="test-number">03</span>
+          <span class="test-copy"><strong>القنوات الرياضية الشاملة</strong><small>القنوات الرياضية من مختلف الدول، مع استبعاد الولايات المتحدة وكندا.</small></span>
+        </label>
+      </div>
+      <div class="filter-rules">
+        <div>✓ استبعاد القنوات الإباحية وقنوات الكبار</div>
+        <div>✓ استبعاد قنوات الولايات المتحدة وكندا</div>
+        <div>✓ الاحتفاظ بروابط القنوات وبيانات الجودة كما وردت</div>
+      </div>
+      <button id="runBtn" class="primary-btn">بدء الفلترة</button>
+      <div id="status" class="status" aria-live="polite">بانتظار تحميل قائمة القنوات.</div>
+      <div class="progress-wrap hidden" id="progressWrap"><div id="progressBar"></div></div>
+    </section>
+
+    <section class="panel hidden" id="resultsPanel">
+      <div class="section-heading">
+        <div><h2>٣. النتائج</h2><p class="muted small" id="resultDescription"></p></div>
+        <span class="count-badge" id="resultCount">0</span>
+      </div>
+      <div class="stats">
+        <div><strong id="inputCount">0</strong><span>القنوات الأصلية</span></div>
+        <div><strong id="outputCount">0</strong><span>القنوات المطابقة</span></div>
+        <div><strong id="removedCount">0</strong><span>المستبعدة</span></div>
+      </div>
+      <div class="actions">
+        <button id="downloadBtn" class="primary-btn">تنزيل ملف M3U</button>
+        <button id="copyBtn" class="secondary-btn">نسخ ملخص النتائج</button>
+      </div>
+      <div id="preview" class="preview"></div>
+    </section>
+
+    <footer>
+      <p>SMART CHANNELS PRO · أداة تنظيم محلية</p>
+      <p class="tiny">استخدم فقط قوائم وخدمات تملك حق الوصول إليها. هذه الأداة لا توفر اشتراكات أو روابط قنوات.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
