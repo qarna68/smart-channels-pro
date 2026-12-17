@@ -1,3 +1,19 @@
+/* SMART CHANNELS PRO — Amiri Arabic font patch
+   Add this block at the VERY TOP of your existing style.css.
+   Do not replace the existing stylesheet with this patch.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+* {
+  font-family: 'Amiri', serif !important;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 :root{color-scheme:dark;--bg:#071321;--panel:#102238;--panel2:#142b43;--line:#25415d;--text:#edf5ff;--muted:#9bb0c6;--cyan:#36d6df;--blue:#2789e8;--green:#55d6a2;--danger:#ff7777}
 *{box-sizing:border-box}
