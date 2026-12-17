@@ -272,3 +272,81 @@ $("copyBtn").addEventListener("click", async () => {
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
 }
+
+// GitHub Gist upload: token is used only in-memory and is never persisted.
+let lastGistUrl = "";
+const gistUploadBtn = $("gistUploadBtn");
+if (gistUploadBtn) {
+  gistUploadBtn.addEventListener("click", async () => {
+    const tokenInput = $("gistToken");
+    const status = $("gistStatus");
+    const token = tokenInput.value.trim();
+    if (!filteredM3U) {
+      status.textContent = "نفّذ الفلترة أولاً قبل رفع النتيجة.";
+      return;
+    }
+    if (!token) {
+      status.textContent = "أدخل GitHub Token أولاً.";
+      return;
+    }
+    const accepted = window.confirm(
+      "تنبيه: ملف M3U قد يحتوي على روابط تتضمن بيانات وصول لاشتراكك. سيتم رفع الملف إلى Secret Gist؛ لكنه ليس خاصاً، وأي شخص يملك الرابط يستطيع مشاهدته. هل تريد المتابعة؟"
+    );
+    if (!accepted) return;
+
+    gistUploadBtn.disabled = true;
+    gistUploadBtn.textContent = "جارٍ الرفع...";
+    status.textContent = "جارٍ الاتصال بـ GitHub...";
+    $("gistLinkWrap").classList.add("hidden");
+    try {
+      const response = await fetch("https://api.github.com/gists", {
+        method: "POST",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${token}`,
+          "X-GitHub-Api-Version": "2022-11-28",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          description: "SMART CHANNELS PRO - Filtered M3U",
+          public: false,
+          files: {
+            "SMART_CHANNELS_PRO_filtered.m3u": { content: filteredM3U }
+          }
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (response.status === 401) throw new Error("Token غير صحيح أو منتهي. أنشئ Token بصلاحية gist.");
+        if (response.status === 403) throw new Error("رفض GitHub الطلب. تحقق من صلاحية gist وحدود الحساب.");
+        throw new Error(data.message || `فشل الرفع (HTTP ${response.status}).`);
+      }
+      if (!data.html_url) throw new Error("تم استلام رد غير مكتمل من GitHub.");
+      lastGistUrl = data.html_url;
+      $("gistLink").href = lastGistUrl;
+      $("gistLink").textContent = "فتح Gist المرفوع";
+      $("gistLinkWrap").classList.remove("hidden");
+      status.textContent = "تم رفع ملف M3U بنجاح.";
+      tokenInput.value = "";
+    } catch (error) {
+      status.textContent = error.message || "تعذر رفع الملف. تحقق من الاتصال وحاول مجدداً.";
+    } finally {
+      gistUploadBtn.disabled = false;
+      gistUploadBtn.textContent = "رفع ملف M3U إلى Gist";
+    }
+  });
+}
+
+const gistCopyBtn = $("gistCopyBtn");
+if (gistCopyBtn) {
+  gistCopyBtn.addEventListener("click", async () => {
+    if (!lastGistUrl) return;
+    try {
+      await navigator.clipboard.writeText(lastGistUrl);
+      $("gistStatus").textContent = "تم نسخ رابط Gist.";
+    } catch {
+      $("gistStatus").textContent = lastGistUrl;
+    }
+  });
+}
+

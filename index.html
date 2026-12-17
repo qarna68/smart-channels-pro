@@ -127,6 +127,20 @@
         <button id="downloadBtn" class="primary-btn">تنزيل ملف M3U</button>
         <button id="copyBtn" class="secondary-btn">نسخ ملخص النتائج</button>
       </div>
+
+      <div class="gist-box">
+        <h3>مشاركة النتيجة عبر GitHub Gist</h3>
+        <p class="hint">أدخل GitHub Personal Access Token بصلاحية gist فقط. لن يتم حفظه في التطبيق أو إرساله إلى أي جهة غير GitHub.</p>
+        <label for="gistToken">GitHub Token</label>
+        <input id="gistToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_... أو github_pat_...">
+        <p class="hint">سيُنشأ Secret Gist غير مدرج في البحث. أي شخص يحصل على رابطه يستطيع مشاهدة المحتوى.</p>
+        <button id="gistUploadBtn" class="secondary-btn gist-upload-btn" type="button">رفع ملف M3U إلى Gist</button>
+        <div id="gistStatus" class="status" aria-live="polite"></div>
+        <div id="gistLinkWrap" class="gist-link hidden">
+          <a id="gistLink" href="#" target="_blank" rel="noopener noreferrer">فتح Gist</a>
+          <button id="gistCopyBtn" class="secondary-btn" type="button">نسخ الرابط</button>
+        </div>
+      </div>
       <div id="preview" class="preview"></div>
     </section>
 
