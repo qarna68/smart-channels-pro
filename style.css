@@ -1,23 +1,8 @@
-/* SMART CHANNELS PRO — Amiri Arabic font patch
-   Add this block at the VERY TOP of your existing style.css.
-   Do not replace the existing stylesheet with this patch.
-*/
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
-
-html,
-body,
-button,
-input,
-select,
-textarea,
-* {
-  font-family: 'Amiri', serif !important;
-}
-
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 :root{color-scheme:dark;--bg:#071321;--panel:#102238;--panel2:#142b43;--line:#25415d;--text:#edf5ff;--muted:#9bb0c6;--cyan:#36d6df;--blue:#2789e8;--green:#55d6a2;--danger:#ff7777}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 80% -10%,#153b59 0,transparent 35%),var(--bg);color:var(--text);font-family:"Cairo",-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+body{margin:0;background:radial-gradient(circle at 80% -10%,#153b59 0,transparent 35%),var(--bg);color:var(--text);font-family:"Amiri",-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh}
 .topbar{display:flex;align-items:center;gap:12px;padding:18px max(18px,calc((100vw - 760px)/2));border-bottom:1px solid #1b344d;background:#071321dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
 .brand-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#2ed1d8,#2879d9);font-weight:900;color:#061526}
 .brand{font-size:15px;font-weight:800;letter-spacing:.5px}.brand span{color:var(--cyan)}.subtitle{font-size:11px;color:var(--muted)}
