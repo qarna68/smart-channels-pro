@@ -1,3 +1,4 @@
+
 const CACHE_NAME = "smart-channels-pro-v3";
 
 const ASSETS = [
